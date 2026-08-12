@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+﻿import { motion } from "motion/react";
 import { 
   PenTool, 
   Code2, 
@@ -182,7 +182,7 @@ export default function ServicesView({ setCurrentTab }: ServicesViewProps) {
             <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
               <button
                 onClick={() => setCurrentTab("lien-he")}
-                className="rounded bg-accent-cyan hover:bg-cyan-400 text-black px-6 py-3 text-sm font-bold shadow-md transition-all text-glow-cyan"
+                className="rounded bg-accent-cyan hover:bg-blue-600 text-black px-6 py-3 text-sm font-bold shadow-md transition-all text-glow-cyan"
                 id="btn-services-contact-now"
               >
                 Liên hệ tư vấn ngay

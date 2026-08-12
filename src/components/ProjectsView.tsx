@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { projectsData } from "../data";
 import { Sparkles } from "lucide-react";
@@ -128,7 +128,7 @@ export default function ProjectsView({ setCurrentTab }: ProjectsViewProps) {
             <div className="pt-4">
               <button
                 onClick={() => setCurrentTab("lien-he")}
-                className="rounded bg-accent-cyan hover:bg-cyan-400 text-black px-8 py-3.5 text-sm font-bold shadow-md transition-all text-glow-cyan"
+                className="rounded bg-accent-cyan hover:bg-blue-600 text-black px-8 py-3.5 text-sm font-bold shadow-md transition-all text-glow-cyan"
                 id="btn-projects-start-project"
               >
                 BẮT ĐẦU DỰ ÁN NGAY

@@ -4,7 +4,8 @@ export interface Project {
   id: string;
   title: string;
   category: string;
-  categoryKey: 'saas' | 'ecommerce' | 'mobile' | 'fintech';
+  categoryKey: 'saas' | 'ecommerce' | 'mobile' | 'fintech' | 'logistics' | 'erp' |'content';
+  url?: string;
   description: string;
   image: string;
   tags: string[];

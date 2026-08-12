@@ -1,4 +1,4 @@
-import { useState, ChangeEvent, FormEvent } from "react";
+﻿import { useState, ChangeEvent, FormEvent } from "react";
 import { 
   Mail, 
   Phone, 
@@ -236,7 +236,7 @@ export default function ContactView() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full rounded bg-accent-cyan hover:bg-cyan-400 text-black px-6 py-4 text-sm font-bold shadow transition-all flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50"
+                  className="w-full rounded bg-accent-cyan hover:bg-blue-600 text-black px-6 py-4 text-sm font-bold shadow transition-all flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50"
                   id="btn-contact-submit"
                 >
                   {loading ? (

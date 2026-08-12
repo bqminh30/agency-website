@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Language } from './types';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -34,7 +34,7 @@ export default function App() {
   };
 
   return (
-    <div id="qmg-app-root" className="min-h-screen bg-[#0d1117] text-[#f0f6fc] font-sans flex flex-col justify-between selection:bg-cyan-500/30 selection:text-white">
+    <div id="qmg-app-root" className="min-h-screen bg-white text-slate-900 font-sans flex flex-col justify-between selection:bg-blue-100 selection:text-blue-900">
       
       {/* Persisted Header Navigation */}
       <Header
@@ -46,7 +46,7 @@ export default function App() {
       />
 
       {/* Main Multi-Screen Content Manager */}
-      <main id="main-content-area" className="flex-grow pt-4">
+      <main id="main-content-area" className="flex-grow">
         {currentView === 'home' && (
           <HomeView
             lang={lang}

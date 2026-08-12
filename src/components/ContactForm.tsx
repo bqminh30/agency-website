@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Send, CheckCircle2, Loader2, Sparkles } from 'lucide-react';
 import { Language } from '../types';
 import { LOCALIZED_DATA } from '../data';
@@ -36,10 +36,7 @@ export default function ContactForm({ lang }: ContactFormProps) {
       }
       setStatus('success');
       setTimeout(() => {
-        setName('');
-        setEmail('');
-        setService('');
-        setMessage('');
+        setName(''); setEmail(''); setService(''); setMessage('');
         setStatus('idle');
       }, 4000);
     } catch (err: any) {
@@ -49,30 +46,30 @@ export default function ContactForm({ lang }: ContactFormProps) {
   };
 
   return (
-    <div id="contact-form-card" className="w-full bg-[#161b22]/70 border border-gray-800/80 rounded-2xl p-6 sm:p-8 relative overflow-hidden backdrop-blur-sm shadow-xl">
-      <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
-      
+    <div id="contact-form-card" className="w-full bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-sm">
+      <div className="absolute top-0 right-0 w-32 h-32 bg-blue-600/5 rounded-full blur-3xl pointer-events-none" />
+
       {status === 'success' ? (
         <div id="contact-success-screen" className="flex flex-col items-center justify-center text-center py-12 animate-fade-in">
-          <div className="w-14 h-14 rounded-full bg-cyan-950 text-cyan-400 flex items-center justify-center mb-4">
+          <div className="w-14 h-14 rounded-full bg-blue-50 text-blue-800 flex items-center justify-center mb-4 border border-blue-200">
             <CheckCircle2 className="w-8 h-8 stroke-[2]" />
           </div>
-          <h4 className="text-xl font-display font-semibold text-white mb-2">
+          <h4 className="text-xl font-display font-semibold text-slate-900 mb-2">
             {lang === 'vi' ? 'Đã Nhận Yêu Cầu!' : 'Request Dispatched!'}
           </h4>
-          <p className="text-sm text-gray-400 max-w-sm leading-relaxed">
+          <p className="text-sm text-slate-500 max-w-sm leading-relaxed">
             {t.success}
           </p>
-          <div className="mt-8 flex items-center gap-2 px-3 py-1 bg-cyan-950/20 rounded-full border border-cyan-800/10 text-xs text-cyan-400 font-mono">
+          <div className="mt-8 flex items-center gap-2 px-3 py-1 bg-blue-50 rounded-full border border-blue-200 text-xs text-blue-900 font-mono">
             <Sparkles className="w-3.5 h-3.5" />
             <span>SLA RESPONSE IN &lt; 24H</span>
           </div>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-5">
-          {/* Form field: HỌ TÊN */}
+
           <div>
-            <label className="block text-xs font-mono font-medium tracking-wider text-gray-400 uppercase mb-2">
+            <label className="block text-xs font-mono font-semibold tracking-wider text-slate-500 uppercase mb-2">
               {t.name}
             </label>
             <input
@@ -81,13 +78,12 @@ export default function ContactForm({ lang }: ContactFormProps) {
               value={name}
               onChange={e => setName(e.target.value)}
               placeholder={t.namePlaceholder}
-              className="w-full px-4 py-3 text-sm bg-gray-950/40 border border-gray-800 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-cyan-500 hover:border-gray-700 focus:ring-1 focus:ring-cyan-500/20 transition-all font-sans"
+              className="w-full px-4 py-3 text-sm bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 hover:border-slate-300 focus:ring-2 focus:ring-blue-600/20 transition-all"
             />
           </div>
 
-          {/* Form field: EMAIL */}
           <div>
-            <label className="block text-xs font-mono font-medium tracking-wider text-gray-400 uppercase mb-2">
+            <label className="block text-xs font-mono font-semibold tracking-wider text-slate-500 uppercase mb-2">
               {t.email}
             </label>
             <input
@@ -96,13 +92,12 @@ export default function ContactForm({ lang }: ContactFormProps) {
               value={email}
               onChange={e => setEmail(e.target.value)}
               placeholder={t.emailPlaceholder}
-              className="w-full px-4 py-3 text-sm bg-gray-950/40 border border-gray-800 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-cyan-500 hover:border-gray-700 focus:ring-1 focus:ring-cyan-500/20 transition-all font-mono"
+              className="w-full px-4 py-3 text-sm bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 hover:border-slate-300 focus:ring-2 focus:ring-blue-600/20 transition-all font-mono"
             />
           </div>
 
-          {/* Form field: DỊCH VỤ QUAN TÂM */}
           <div>
-            <label className="block text-xs font-mono font-medium tracking-wider text-gray-400 uppercase mb-2">
+            <label className="block text-xs font-mono font-semibold tracking-wider text-slate-500 uppercase mb-2">
               {t.service}
             </label>
             <div className="relative">
@@ -110,22 +105,23 @@ export default function ContactForm({ lang }: ContactFormProps) {
                 required
                 value={service}
                 onChange={e => setService(e.target.value)}
-                className="w-full px-4 py-3 text-sm bg-gray-950/40 border border-gray-800 rounded-xl text-white focus:outline-none focus:border-cyan-500 hover:border-gray-700 focus:ring-1 focus:ring-cyan-500/20 transition-all appearance-none cursor-pointer"
+                className="w-full px-4 py-3 text-sm bg-white border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:border-blue-600 hover:border-slate-300 focus:ring-2 focus:ring-blue-600/20 transition-all appearance-none cursor-pointer"
               >
-                <option value="" disabled className="bg-[#0d1117] text-gray-600">{t.serviceChoose}</option>
+                <option value="" disabled className="text-slate-400">{t.serviceChoose}</option>
                 {t.serviceOptions.map((opt, i) => (
-                  <option key={i} value={opt} className="bg-[#0d1117] text-gray-300">{opt}</option>
+                  <option key={i} value={opt}>{opt}</option>
                 ))}
               </select>
-              <div className="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-gray-500">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
+              <div className="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-slate-400">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                </svg>
               </div>
             </div>
           </div>
 
-          {/* Form field: LỜI NHẮN */}
           <div>
-            <label className="block text-xs font-mono font-medium tracking-wider text-gray-400 uppercase mb-2">
+            <label className="block text-xs font-mono font-semibold tracking-wider text-slate-500 uppercase mb-2">
               {t.message}
             </label>
             <textarea
@@ -133,23 +129,21 @@ export default function ContactForm({ lang }: ContactFormProps) {
               value={message}
               onChange={e => setMessage(e.target.value)}
               placeholder={t.messagePlaceholder}
-              className="w-full px-4 py-3 text-sm bg-gray-950/40 border border-gray-800 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-cyan-500 hover:border-gray-700 focus:ring-1 focus:ring-cyan-500/20 transition-all"
+              className="w-full px-4 py-3 text-sm bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 hover:border-slate-300 focus:ring-2 focus:ring-blue-600/20 transition-all resize-none"
             />
           </div>
 
-          {/* Bottom disclaimer font detail */}
-          <p className="text-[11px] text-gray-500 leading-normal">
+          <p className="text-[11px] text-slate-400 leading-normal">
             {t.disclaimer}
           </p>
           {status === 'error' && (
-            <p className="text-xs text-rose-400">{errorText}</p>
+            <p className="text-xs text-rose-500">{errorText}</p>
           )}
 
-          {/* Action button */}
           <button
             type="submit"
             disabled={status === 'submitting'}
-            className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl text-sm font-semibold text-black bg-cyan-400 hover:bg-cyan-300 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+            className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl text-sm font-semibold text-white bg-blue-500 hover:bg-blue-600 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-md shadow-blue-200"
           >
             {status === 'submitting' ? (
               <>
