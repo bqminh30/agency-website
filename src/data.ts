@@ -1,5 +1,7 @@
 import { Project, ServiceDetail } from './types';
 
+export const CURRENT_YEAR = new Date().getFullYear();
+
 export const LOCALIZED_DATA = {
   vi: {
     nav: {
@@ -148,7 +150,7 @@ export const LOCALIZED_DATA = {
       language: 'Ngôn Ngữ',
       vietnamese: 'Tiếng Việt',
       english: 'English',
-      copyright: '© 2026 Quang Minh Group. ',
+      copyright: `© ${CURRENT_YEAR} Quang Minh Group. `,
     },
     quoteEstimator: {
       title: 'Bảng Ước Tính Chi Phí Dự Án',
@@ -317,7 +319,7 @@ export const LOCALIZED_DATA = {
       language: 'Language',
       vietnamese: 'Tiếng Việt',
       english: 'English',
-      copyright: '© 2024 Quang Minh Group. ',
+      copyright: `© ${CURRENT_YEAR} Quang Minh Group. `,
     },
     quoteEstimator: {
       title: 'Project Cost Estimator',

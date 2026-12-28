@@ -1,8 +1,9 @@
-﻿import React, { useState, useEffect } from 'react';
-import { Mail, Phone, MapPin, Globe, Command, Award, Trash } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Trash } from 'lucide-react';
 import { Language } from '../types';
 import { LOCALIZED_DATA } from '../data';
 import ContactForm from '../components/ContactForm';
+import { MaskedReveal } from '../components/MotionPrimitives';
 
 interface ContactViewProps {
   lang: Language;
@@ -35,189 +36,114 @@ export default function ContactView({ lang }: ContactViewProps) {
   };
 
   return (
-    <div id="contact-page-container" className="space-y-16 pb-20 animate-fade-in bg-white">
+    <div id="contact-page-container" className="bg-[#F3F3EF] text-[#111110] studio-grid min-h-[70vh]">
+      <section id="contact-grid-section" className="max-w-[1440px] mx-auto px-4 sm:px-8 py-10 sm:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FAFAF7] border border-[#111110]/20 text-xs font-mono text-[#111110] font-medium">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C4FF26] ring-1 ring-[#111110]" />
+              <span>04 / {lang === 'vi' ? 'Liên hệ' : 'Contact'} — SLA &lt; 24h</span>
+            </div>
+            <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-[3.3rem] tracking-[-0.025em] leading-[1.15]">
+              <MaskedReveal immediate>{c.title}</MaskedReveal>
+              <MaskedReveal immediate delay={0.1}>
+                <span className="bg-[#C4FF26] text-[#0E0E0D] px-2 -mx-1">{c.titleSuffix}</span>
+              </MaskedReveal>
+            </h1>
+            <p className="text-[15px] sm:text-base text-[#454540] leading-[1.7]">
+              {c.subtitle}
+            </p>
 
-      {/* Primary Split Contact Grid */}
-      <section id="contact-grid-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-
-          {/* Left Column */}
-          <div className="lg:col-span-5 space-y-8">
-            <div className="space-y-4">
-             
-              <h1 className="text-4xl sm:text-5xl font-display font-bold text-slate-900 tracking-tight leading-none">
-                {c.title}{' '}
-                <span className="bg-gradient-to-r from-blue-500 via-blue-600 to-emerald-400 bg-clip-text text-transparent">
-                  {c.titleSuffix}
-                </span>
-              </h1>
-              <p className="text-sm sm:text-md text-slate-500 leading-relaxed">
-                {c.subtitle}
-              </p>
+            <div className="divide-y divide-[#D4D4CC] border-y border-[#D4D4CC]">
+              <div className="py-5 space-y-1">
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#5F5F58] block">{c.emailLabel}</span>
+                <a href="mailto:bqminh30@gmail.com" className="font-mono text-sm font-semibold text-[#111110] link-underline">
+                  bqminh30@gmail.com
+                </a>
+                <p className="text-xs text-[#5F5F58]">{lang === 'vi' ? 'Cam kết phản hồi dưới 1h' : 'SLA response under 24h'}</p>
+              </div>
+              <div className="py-5 space-y-1">
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#5F5F58] block">{c.phoneLabel}</span>
+                <a href="tel:+84362592858" className="font-mono text-sm font-semibold text-[#111110] link-underline">
+                  +84 (362) 592 858
+                </a>
+                <p className="text-xs text-[#5F5F58]">Mon - Sun, 6:00 - 20:00 (GMT+7)</p>
+              </div>
+              <div className="py-5 space-y-1">
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#5F5F58] block">{c.addressLabel}</span>
+                <p className="text-sm text-[#454540] leading-relaxed">
+                  Số 47 Ngách 61/4 Phố Lạc Trung, Phường Vĩnh Tuy, TP Hà Nội, Việt Nam
+                </p>
+              </div>
             </div>
 
-            {/* Contact Details */}
-            <div className="space-y-6 pt-4 border-t border-slate-200">
-
-              {/* Email */}
-              <div className="flex gap-4 items-start">
-                <div className="p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-800">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="text-[11px] font-mono text-slate-400 uppercase tracking-wider font-semibold">
-                    {c.emailLabel}
-                  </h4>
-                  <a href="mailto:bqminh30@gmail.com" className="text-sm font-medium font-mono text-slate-900 hover:text-blue-800 transition-colors">
-                    bqminh30@gmail.com
-                  </a>
-                  <p className="text-[11px] text-slate-400">{lang === 'vi' ? 'Cam kết phản hồi dưới 1h' : 'SLA response under 24h'}</p>
-                </div>
-              </div>
-
-              {/* Phone */}
-              <div className="flex gap-4 items-start">
-                <div className="p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-800">
-                  <Phone className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="text-[11px] font-mono text-slate-400 uppercase tracking-wider font-semibold">
-                    {c.phoneLabel}
-                  </h4>
-                  <p className="text-sm font-medium font-mono text-slate-900">
-                    +84 (362) 592 858
-                  </p>
-                  <p className="text-[11px] text-slate-400">Mon - Sun, 6:00 - 20:00 (GMT+7)</p>
-                </div>
-              </div>
-
-              {/* Address */}
-              <div className="flex gap-4 items-start">
-                <div className="p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-800">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="text-[11px] font-mono text-slate-400 uppercase tracking-wider font-semibold">
-                    {c.addressLabel}
-                  </h4>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {lang === 'vi'
-                      ? 'Số 47 Ngách 61/4 Phố Lạc Trung, Phường Vĩnh Tuy, TP Hà Nội, Việt Nam'
-                      : 'Số 47 Ngách 61/4 Phố Lạc Trung, Phường Vĩnh Tuy, TP Hà Nội, Việt Nam'}
-                  </p>
-                </div>
-              </div>
-
-            </div>
-
-            {/* Social Follow Bar */}
-            <div className="space-y-3 pt-6 border-t border-slate-200">
-              <h4 className="text-[10px] text-slate-400 uppercase tracking-widest font-bold font-mono">
+            <div className="space-y-3">
+              <h4 className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#5F5F58]">
                 {c.followUs}
               </h4>
-              <div className="flex gap-3 flex-wrap">
-                {/* Zalo */}
-                <a
-                  href="https://zalo.me/0362592858"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-3 py-1.5 border border-slate-200 hover:border-blue-600 bg-white hover:bg-blue-50 text-slate-600 hover:text-blue-900 rounded-lg text-xs font-mono transition-all shadow-sm"
-                >
-                  <img src="/assets/images/logo/zalo.png" alt="Zalo" className="w-4 h-4 object-contain" />
-                  <span>Zalo</span>
-                </a>
-                {/* Facebook */}
-                <a
-                  href="https://www.facebook.com/buiquangminh30"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-3 py-1.5 border border-slate-200 hover:border-blue-600 bg-white hover:bg-blue-50 text-slate-600 hover:text-blue-900 rounded-lg text-xs font-mono transition-all shadow-sm"
-                >
-                  <img src="/assets/images/logo/facebook.png" alt="Facebook" className="w-4 h-4 object-contain" />
-                  <span>Facebook</span>
-                </a>
-                {/* Email */}
-                <a
-                  href="mailto:bqminh30@gmail.com"
-                  className="flex items-center gap-1.5 px-3 py-1.5 border border-slate-200 hover:border-blue-600 bg-white hover:bg-blue-50 text-slate-600 hover:text-blue-900 rounded-lg text-xs font-mono transition-all shadow-sm"
-                >
-                  <img src="/assets/images/logo/email.png" alt="Email" className="w-4 h-4 object-contain" />
-                  <span>Email</span>
-                </a>
+              <div className="flex flex-wrap gap-2">
                 {[
-                  { icon: Globe, label: 'Website' },
-                  { icon: Command, label: 'GitHub' },
-                ].map((social, i) => {
-                  const Icon = social.icon;
-                  return (
-                    <button
-                      key={i}
-                      className="flex items-center gap-1.5 px-3 py-1.5 border border-slate-200 hover:border-blue-600 bg-white hover:bg-blue-50 text-slate-600 hover:text-blue-900 rounded-lg text-xs font-mono transition-all shadow-sm"
-                    >
-                      <Icon className="w-3.5 h-3.5" />
-                      <span>{social.label}</span>
-                    </button>
-                  );
-                })}
+                  { href: 'https://zalo.me/0362592858', label: 'ZALO' },
+                  { href: 'https://www.facebook.com/buiquangminh30', label: 'FACEBOOK' },
+                  { href: 'mailto:bqminh30@gmail.com', label: 'EMAIL' },
+                ].map(s => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target={s.href.startsWith('http') ? '_blank' : undefined}
+                    rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    className="px-4 py-2 border border-[#111110]/25 hover:border-[#111110] hover:bg-[#111110] hover:text-[#C4FF26] font-mono text-[11px] font-bold uppercase tracking-[0.16em] transition-colors"
+                  >
+                    {s.label}
+                  </a>
+                ))}
               </div>
             </div>
-
           </div>
 
-          {/* Right Form Column */}
+          {/* Right */}
           <div className="lg:col-span-7">
             <ContactForm lang={lang} />
           </div>
-
         </div>
       </section>
 
-      {/* Submitted requests history */}
       {draftRequests.length > 0 && (
-        <section id="submissions-drafts-history" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-200 pt-12">
-          <div className="space-y-6">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Award className="w-4 h-4 text-blue-800" />
-                <h3 className="text-md font-mono text-slate-900 uppercase tracking-wider">
-                  {lang === 'vi' ? 'Lịch sử yêu cầu tư vấn (Trình duyệt)' : 'Incoming Requests Queue (Local)'}
-                </h3>
-              </div>
-              <span className="text-[10px] bg-blue-50 text-blue-900 font-mono px-2 py-0.5 rounded border border-blue-200">
-                {draftRequests.length} {lang === 'vi' ? 'Bản ghi' : 'Leads'}
-              </span>
-            </div>
+        <section id="submissions-drafts-history" className="max-w-[1440px] mx-auto px-4 sm:px-8 border-t border-[#D4D4CC] py-14">
+          <div className="flex items-center justify-between mb-6">
+            <h3 className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#111110]">
+              {lang === 'vi' ? 'Lịch sử yêu cầu (Local)' : 'Local Requests Queue'}
+            </h3>
+            <span className="px-2.5 py-1 bg-[#111110] text-[#C4FF26] font-mono text-[10px] font-bold">
+              {draftRequests.length}
+            </span>
+          </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {draftRequests.map((req) => (
-                <div key={req.id} className="p-4 rounded-xl border border-slate-200 bg-white space-y-3 flex flex-col justify-between shadow-sm">
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-slate-900">{req.name}</span>
-                      <button
-                        onClick={() => clearRequest(req.id)}
-                        className="text-slate-400 hover:text-rose-500 transition"
-                        title="Delete entry"
-                      >
-                        <Trash className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                    <p className="text-xs font-mono text-blue-800">{req.email}</p>
-                    <p className="text-xs text-slate-500 bg-slate-50 p-2 rounded border border-slate-100 italic line-clamp-2">
-                      &ldquo;{req.message || 'No remarks provided.'}&rdquo;
-                    </p>
-                  </div>
-                  <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-[10px] font-mono">
-                    <span className="text-slate-400">{req.date}</span>
-                    <span className="text-blue-800 font-semibold">{req.service}</span>
-                  </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 border border-[#D4D4CC] bg-[#D4D4CC] gap-px">
+            {draftRequests.map(req => (
+              <div key={req.id} className="p-6 bg-[#FAFAF7] space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="font-display font-bold text-base text-[#111110]">{req.name}</span>
+                  <button
+                    onClick={() => clearRequest(req.id)}
+                    className="text-[#5F5F58] hover:text-rose-600 transition"
+                    title="Delete entry"
+                  >
+                    <Trash className="w-3.5 h-3.5" />
+                  </button>
                 </div>
-              ))}
-            </div>
+                <p className="font-mono text-xs text-[#5F5F58]">{req.email}</p>
+                <p className="text-xs text-[#454540] italic">&ldquo;{req.message || 'No remarks.'}&rdquo;</p>
+                <div className="flex items-center justify-between pt-3 border-t border-[#D4D4CC] font-mono text-[10px] uppercase tracking-[0.14em] text-[#5F5F58]">
+                  <span>{req.date}</span>
+                  <span className="text-[#111110] font-semibold">{req.service}</span>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
       )}
-
     </div>
   );
 }

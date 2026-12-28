@@ -1,7 +1,9 @@
-﻿import React, { useState } from 'react';
-import { X, ArrowRight, ArrowLeft, Check, Calculator, Mail } from 'lucide-react';
+import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { X, ArrowRight, ArrowLeft, Check, Mail } from 'lucide-react';
 import { Language } from '../types';
 import { LOCALIZED_DATA, QUOTE_PRICE_CONFIG } from '../data';
+import { EDITORIAL_EASE } from './MotionPrimitives';
 
 interface QuoteModalProps {
   isOpen: boolean;
@@ -19,11 +21,16 @@ export default function QuoteModal({ isOpen, onClose, lang }: QuoteModalProps) {
   const [isCalculated, setIsCalculated] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  if (!isOpen) return null;
-
   const t = LOCALIZED_DATA[lang].quoteEstimator;
 
-  // Simple pricing calculation logic
+  const projectTypes = [
+    { id: 'web', code: '01', name: lang === 'vi' ? 'Website / Landing' : 'Web / Landing' },
+    { id: 'app', code: '02', name: lang === 'vi' ? 'Ứng dụng di động' : 'Mobile App' },
+    { id: 'ecommerce', code: '03', name: 'E-Commerce' },
+    { id: 'ai', code: '04', name: lang === 'vi' ? 'Hệ thống AI / Bot' : 'AI / Chatbot' },
+    { id: 'automation', code: '05', name: lang === 'vi' ? 'Tự động hóa' : 'Automation' },
+  ] as const;
+
   const calculateEstimate = () => {
     const basePrice = QUOTE_PRICE_CONFIG.basePriceUsd[projectType];
     const multiplier = QUOTE_PRICE_CONFIG.complexityMultiplier[complexity];
@@ -42,17 +49,12 @@ export default function QuoteModal({ isOpen, onClose, lang }: QuoteModalProps) {
   };
 
   const handleNext = () => {
-    if (step < 4) {
-      setStep(prev => prev + 1);
-    } else {
-      setIsCalculated(true);
-    }
+    if (step < 4) setStep(prev => prev + 1);
+    else setIsCalculated(true);
   };
 
   const handlePrev = () => {
-    if (step > 1) {
-      setStep(prev => prev - 1);
-    }
+    if (step > 1) setStep(prev => prev - 1);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -60,222 +62,272 @@ export default function QuoteModal({ isOpen, onClose, lang }: QuoteModalProps) {
     if (contactEmail) {
       setSubmitted(true);
       setTimeout(() => {
-        // Reset states
         setSubmitted(false);
         setIsCalculated(false);
         setStep(1);
         onClose();
-      }, 3500);
+      }, 3000);
     }
   };
 
   const currentEstimate = calculateEstimate();
 
   return (
-    <div id="quote-modal-overlay" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm animate-fade-in">
-      <div id="quote-modal-container" className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          id="quote-modal-overlay"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22 }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0E0E0D]/75 backdrop-blur-sm"
+        >
+          <div className="absolute inset-0" onClick={onClose} />
 
-        {/* Progress Bar */}
-        <div id="quote-progress" className="absolute top-0 left-0 h-1 bg-gradient-to-r from-blue-500 to-blue-900 transition-all duration-300" style={{ width: `${(step / 4) * 100}%` }} />
-
-        {/* Close button */}
-        <button id="quote-modal-close" onClick={onClose} className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-900 rounded-full hover:bg-slate-100 transition-colors">
-          <X className="w-5 h-5" />
-        </button>
-
-        <div className="p-8">
-          {/* <div className="flex items-center gap-2 mb-2">
-            <Calculator className="w-5 h-5 text-blue-800" />
-            <span className="text-xs font-mono text-blue-800 uppercase tracking-widest">QMG ESTIMATOR</span>
-          </div> */}
-          <h2 className="text-2xl font-display font-bold text-slate-900 mb-1">{t.title}</h2>
-          <p className="text-sm text-slate-500 mb-6">{t.subtitle}</p>
-
-          {!isCalculated ? (
-            <div>
-              <div id="quote-step-content" className="min-h-[220px] mb-8">
-                {step === 1 && (
-                  <div className="space-y-4">
-                    <label className="block text-sm font-medium text-slate-700 mb-2">{t.step1}</label>
-                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                      {[
-                        { id: 'web', name: lang === 'vi' ? 'Website / Landing' : 'Web / Landing' },
-                        { id: 'app', name: lang === 'vi' ? 'Ứng dụng di động' : 'Mobile Application' },
-                        { id: 'ecommerce', name: lang === 'vi' ? 'E-Commerce' : 'E-Commerce System' },
-                        { id: 'ai', name: lang === 'vi' ? 'Hệ thống AI / Chatbot' : 'AI / Chat' },
-                        { id: 'automation', name: lang === 'vi' ? 'Tự động hóa' : 'Automation' },
-                      ].map(item => (
-                        <button
-                          key={item.id}
-                          onClick={() => setProjectType(item.id as any)}
-                          className={`p-4 rounded-xl border text-left transition-all ${
-                            projectType === item.id
-                              ? 'border-blue-500 bg-blue-50 text-slate-900 shadow-sm'
-                              : 'border-slate-200 bg-white text-slate-500 hover:border-slate-300 hover:text-slate-700'
-                          }`}
-                        >
-                          <span className="block text-xs font-mono text-blue-800/80 mb-1">01</span>
-                          <span className="text-sm font-medium block leading-tight">{item.name}</span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {step === 2 && (
-                  <div className="space-y-3">
-                    <label className="block text-sm font-medium text-slate-700 mb-3">{t.step2}</label>
-                    {[
-                      { id: 'basic', label: t.complexity.basic },
-                      { id: 'medium', label: t.complexity.medium },
-                      { id: 'advanced', label: t.complexity.advanced },
-                    ].map(item => (
-                      <button
-                        key={item.id}
-                        onClick={() => setComplexity(item.id as any)}
-                        className={`w-full p-4 rounded-xl border text-left flex items-center justify-between transition-all ${
-                          complexity === item.id
-                            ? 'border-blue-500 bg-blue-50 text-slate-900'
-                            : 'border-slate-200 bg-white text-slate-500 hover:border-slate-300'
-                        }`}
-                      >
-                        <span className="text-sm font-medium">{item.label}</span>
-                        <div className={`w-5 h-5 rounded-full flex items-center justify-center border ${
-                          complexity === item.id ? 'border-blue-500 bg-blue-500 text-white' : 'border-slate-300'
-                        }`}>
-                          {complexity === item.id && <Check className="w-3 h-3 stroke-[3]" />}
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                )}
-
-                {step === 3 && (
-                  <div className="space-y-3">
-                    <label className="block text-sm font-medium text-slate-700 mb-3">{t.step3}</label>
-                    {[
-                      { id: 'fast', label: t.timeline.fast },
-                      { id: 'normal', label: t.timeline.normal },
-                      { id: 'flex', label: t.timeline.flex },
-                    ].map(item => (
-                      <button
-                        key={item.id}
-                        onClick={() => setTimeline(item.id as any)}
-                        className={`w-full p-4 rounded-xl border text-left flex items-center justify-between transition-all ${
-                          timeline === item.id
-                            ? 'border-blue-500 bg-blue-50 text-slate-900'
-                            : 'border-slate-200 bg-white text-slate-500 hover:border-slate-300'
-                        }`}
-                      >
-                        <span className="text-sm font-medium">{item.label}</span>
-                        <div className={`w-5 h-5 rounded-full flex items-center justify-center border ${
-                          timeline === item.id ? 'border-blue-500 bg-blue-500 text-white' : 'border-slate-300'
-                        }`}>
-                          {timeline === item.id && <Check className="w-3 h-3 stroke-[3]" />}
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                )}
-
-                {step === 4 && (
-                  <div className="space-y-4">
-                    <label className="block text-sm font-medium text-slate-700 mb-2">{t.step4}</label>
-                    <div className="space-y-3">
-                      <div>
-                        <label className="block text-xs text-slate-400 mb-1">HỌ VÀ TÊN</label>
-                        <input
-                          type="text"
-                          value={contactName}
-                          onChange={e => setContactName(e.target.value)}
-                          placeholder="e.g. Nguyễn Văn A / John Doe"
-                          className="w-full px-4 py-3 text-sm rounded-lg bg-white border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 transition-colors"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs text-slate-400 mb-1">EMAIL LIÊN HỆ *</label>
-                        <input
-                          type="email"
-                          required
-                          value={contactEmail}
-                          onChange={e => setContactEmail(e.target.value)}
-                          placeholder="your-email@example.com"
-                          className="w-full px-4 py-3 text-sm rounded-lg bg-white border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 transition-colors"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div className="flex items-center justify-between pt-4 border-t border-slate-200">
-                <button
-                  onClick={handlePrev}
-                  disabled={step === 1}
-                  className={`flex items-center gap-2 text-sm font-medium transition-colors ${
-                    step === 1 ? 'text-slate-300 cursor-not-allowed' : 'text-slate-500 hover:text-slate-900'
-                  }`}
-                >
-                  <ArrowLeft className="w-4 h-4" />
-                  {t.prev}
-                </button>
-                <button
-                  onClick={handleNext}
-                  disabled={step === 4 && !contactEmail}
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-blue-500 hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm shadow-blue-200"
-                >
-                  {step === 4 ? t.submit : t.next}
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
+          <motion.div
+            id="quote-modal-container"
+            initial={{ opacity: 0, y: 20, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.98 }}
+            transition={{ duration: 0.34, ease: EDITORIAL_EASE }}
+            className="relative z-10 w-full max-w-2xl overflow-hidden border border-[#111110] bg-[#F3F3EF]"
+          >
+            {/* Progress hairline */}
+            <div className="w-full h-1 bg-[#D4D4CC]">
+              <div
+                id="quote-progress"
+                className="h-full bg-[#C4FF26] transition-all duration-300"
+                style={{ width: isCalculated ? '100%' : `${(step / 4) * 100}%` }}
+              />
             </div>
-          ) : (
-            <div id="quote-result-screen" className="text-center py-6">
-              {!submitted ? (
-                <div className="space-y-6">
-                  <div className="inline-flex p-4 rounded-full bg-blue-50 text-blue-800 mb-2 border border-blue-200">
-                    <Calculator className="w-10 h-10" />
+
+            <button
+              id="quote-modal-close"
+              onClick={onClose}
+              aria-label="Close modal"
+              className="absolute top-5 right-5 z-10 p-2 bg-[#111110] text-[#C4FF26] hover:bg-[#C4FF26] hover:text-[#0E0E0D] transition-colors"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="p-6 sm:p-10">
+              <span className="inline-block font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#5F5F58] mb-2">
+                QMG // ESTIMATOR v2.6
+              </span>
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl tracking-[-0.03em] text-[#111110] pr-10">
+                {t.title}
+              </h2>
+              <p className="text-sm text-[#5F5F58] mt-1 mb-7">{t.subtitle}</p>
+
+              {!isCalculated ? (
+                <div>
+                  <div id="quote-step-content" className="min-h-[230px] mb-8">
+                    {step === 1 && (
+                      <div className="space-y-4">
+                        <label className="block font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111110]">
+                          {t.step1}
+                        </label>
+                        <div className="grid grid-cols-2 sm:grid-cols-3 border border-[#D4D4CC] bg-[#D4D4CC] gap-px">
+                          {projectTypes.map(item => {
+                            const active = projectType === item.id;
+                            return (
+                              <button
+                                key={item.id}
+                                onClick={() => setProjectType(item.id)}
+                                className={`p-5 text-left transition-colors ${
+                                  active
+                                    ? 'bg-[#0E0E0D] text-[#F3F3EF]'
+                                    : 'bg-[#FAFAF7] text-[#111110] hover:bg-white'
+                                }`}
+                              >
+                                <span className={`font-mono text-[10px] block mb-3 ${active ? 'text-[#C4FF26]' : 'text-[#5F5F58]'}`}>
+                                  {item.code}
+                                </span>
+                                <span className="text-sm font-semibold block leading-tight">{item.name}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {step === 2 && (
+                      <div className="space-y-3">
+                        <label className="block font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111110] mb-3">
+                          {t.step2}
+                        </label>
+                        <div className="border border-[#D4D4CC] divide-y divide-[#D4D4CC]">
+                          {[
+                            { id: 'basic', label: t.complexity.basic },
+                            { id: 'medium', label: t.complexity.medium },
+                            { id: 'advanced', label: t.complexity.advanced },
+                          ].map(item => {
+                            const active = complexity === item.id;
+                            return (
+                              <button
+                                key={item.id}
+                                onClick={() => setComplexity(item.id as 'basic' | 'medium' | 'advanced')}
+                                className={`w-full p-4 text-left flex items-center justify-between gap-4 transition-colors ${
+                                  active ? 'bg-[#0E0E0D] text-[#F3F3EF]' : 'bg-[#FAFAF7] text-[#111110] hover:bg-white'
+                                }`}
+                              >
+                                <span className="text-sm font-medium">{item.label}</span>
+                                <span className={`w-5 h-5 shrink-0 flex items-center justify-center border ${
+                                  active ? 'border-[#C4FF26] bg-[#C4FF26] text-[#0E0E0D]' : 'border-[#D4D4CC]'
+                                }`}>
+                                  {active && <Check className="w-3 h-3 stroke-[3]" />}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {step === 3 && (
+                      <div className="space-y-3">
+                        <label className="block font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111110] mb-3">
+                          {t.step3}
+                        </label>
+                        <div className="border border-[#D4D4CC] divide-y divide-[#D4D4CC]">
+                          {[
+                            { id: 'fast', label: t.timeline.fast },
+                            { id: 'normal', label: t.timeline.normal },
+                            { id: 'flex', label: t.timeline.flex },
+                          ].map(item => {
+                            const active = timeline === item.id;
+                            return (
+                              <button
+                                key={item.id}
+                                onClick={() => setTimeline(item.id as 'fast' | 'normal' | 'flex')}
+                                className={`w-full p-4 text-left flex items-center justify-between gap-4 transition-colors ${
+                                  active ? 'bg-[#0E0E0D] text-[#F3F3EF]' : 'bg-[#FAFAF7] text-[#111110] hover:bg-white'
+                                }`}
+                              >
+                                <span className="text-sm font-medium">{item.label}</span>
+                                <span className={`w-5 h-5 shrink-0 flex items-center justify-center border ${
+                                  active ? 'border-[#C4FF26] bg-[#C4FF26] text-[#0E0E0D]' : 'border-[#D4D4CC]'
+                                }`}>
+                                  {active && <Check className="w-3 h-3 stroke-[3]" />}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {step === 4 && (
+                      <div className="space-y-5">
+                        <label className="block font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111110]">
+                          {t.step4}
+                        </label>
+                        <div>
+                          <label className="block font-mono text-[10px] font-semibold text-[#5F5F58] uppercase tracking-[0.18em] mb-1.5">
+                            {lang === 'vi' ? 'HỌ VÀ TÊN' : 'FULL NAME'}
+                          </label>
+                          <input
+                            type="text"
+                            value={contactName}
+                            onChange={e => setContactName(e.target.value)}
+                            placeholder={lang === 'vi' ? 'Nguyễn Văn A' : 'John Doe'}
+                            className="w-full px-0 py-3 text-sm bg-transparent border-b border-[#111110]/30 text-[#111110] placeholder-[#8E8E86] focus:outline-none focus:border-[#111110]"
+                          />
+                        </div>
+                        <div>
+                          <label className="block font-mono text-[10px] font-semibold text-[#5F5F58] uppercase tracking-[0.18em] mb-1.5">
+                            {lang === 'vi' ? 'EMAIL LIÊN HỆ *' : 'CONTACT EMAIL *'}
+                          </label>
+                          <input
+                            type="email"
+                            required
+                            value={contactEmail}
+                            onChange={e => setContactEmail(e.target.value)}
+                            placeholder="your-email@example.com"
+                            className="w-full px-0 py-3 text-sm bg-transparent border-b border-[#111110]/30 text-[#111110] placeholder-[#8E8E86] focus:outline-none focus:border-[#111110] font-mono"
+                          />
+                        </div>
+                      </div>
+                    )}
                   </div>
-                  <h3 className="text-xl font-display font-semibold text-slate-900">{t.resultTitle}</h3>
-                  <p className="text-sm text-slate-500 max-w-md mx-auto">{t.resultDesc}</p>
-                  <div className="py-6 px-4 bg-slate-50 rounded-xl border border-slate-200 max-w-md mx-auto">
-                    <p className="text-xs text-blue-800 font-mono mb-2 uppercase tracking-wider">Estimated Investment</p>
-                    <p className="text-3xl font-display font-bold text-slate-900 mb-1">
-                      {lang === 'vi' ? `${currentEstimate.vndMin} - ${currentEstimate.vndMax} VND` : `$${currentEstimate.min} - $${currentEstimate.max}`}
-                    </p>
-                    <p className="text-xs text-slate-400">
-                      {lang === 'vi' ? `(~ $${currentEstimate.min} - $${currentEstimate.max} USD)` : `(~ ${currentEstimate.vndMin} - ${currentEstimate.vndMax} VND)`}
-                    </p>
-                  </div>
-                  <form onSubmit={handleSubmit} className="pt-4 max-w-sm mx-auto">
+
+                  <div className="flex items-center justify-between pt-5 border-t border-[#D4D4CC]">
                     <button
-                      type="submit"
-                      className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors shadow-sm"
+                      onClick={handlePrev}
+                      disabled={step === 1}
+                      className={`inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.14em] ${
+                        step === 1 ? 'text-[#B5B5AD] cursor-not-allowed' : 'text-[#5F5F58] hover:text-[#111110]'
+                      }`}
                     >
-                      <Mail className="w-4 h-4" />
-                      {t.resultCall}
+                      <ArrowLeft className="w-4 h-4" />
+                      <span>{t.prev}</span>
                     </button>
-                  </form>
+
+                    <button
+                      onClick={handleNext}
+                      disabled={step === 4 && !contactEmail}
+                      className="btn-sweep inline-flex items-center gap-2 px-6 py-3 bg-[#111110] text-[#F3F3EF] hover:text-[#0E0E0D] border border-[#111110] font-mono text-xs font-bold uppercase tracking-[0.16em] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                    >
+                      <span>{step === 4 ? t.submit : t.next}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
               ) : (
-                <div className="space-y-4 py-8 text-center animate-fade-in">
-                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 mb-2 border border-emerald-200">
-                    <Check className="w-6 h-6 stroke-[3]" />
-                  </div>
-                  <h3 className="text-lg font-display font-semibold text-slate-900">
-                    {lang === 'vi' ? 'Đã Gửi Thành Công!' : 'Dispatched Successfully!'}
-                  </h3>
-                  <p className="text-sm text-slate-500 max-w-sm mx-auto">
-                    {lang === 'vi'
-                      ? 'Chúng tôi đã nhận được cấu hình của bạn và sẽ gửi báo giá PDF qua email sớm nhất!'
-                      : 'We have registered your project layout and will deliver a formalized PDF estimation to your email shortly.'}
-                  </p>
+                <div id="quote-result-screen" className="text-center py-4 space-y-6">
+                  {!submitted ? (
+                    <>
+                      <div className="space-y-1.5">
+                        <h3 className="font-display font-bold text-2xl text-[#111110]">{t.resultTitle}</h3>
+                        <p className="text-sm text-[#5F5F58] max-w-md mx-auto">{t.resultDesc}</p>
+                      </div>
+                      <div className="py-8 px-6 bg-[#0E0E0D] text-[#F3F3EF] max-w-lg mx-auto">
+                        <p className="font-mono text-[10px] text-[#C4FF26] mb-2 uppercase tracking-[0.22em]">
+                          ESTIMATED INVESTMENT
+                        </p>
+                        <p className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight mb-1.5">
+                          {lang === 'vi'
+                            ? `${currentEstimate.vndMin} - ${currentEstimate.vndMax} VND`
+                            : `$${currentEstimate.min} - $${currentEstimate.max}`}
+                        </p>
+                        <p className="font-mono text-xs text-[#A8A8A0]">
+                          {lang === 'vi'
+                            ? `(~ $${currentEstimate.min} - $${currentEstimate.max} USD)`
+                            : `(~ ${currentEstimate.vndMin} - ${currentEstimate.vndMax} VND)`}
+                        </p>
+                      </div>
+                      <form onSubmit={handleSubmit} className="max-w-sm mx-auto">
+                        <button
+                          type="submit"
+                          className="w-full py-4 px-6 bg-[#C4FF26] hover:bg-[#111110] hover:text-[#C4FF26] text-[#0E0E0D] font-mono text-xs font-bold uppercase tracking-[0.16em] flex items-center justify-center gap-2 transition-colors"
+                        >
+                          <Mail className="w-4 h-4" />
+                          <span>{t.resultCall}</span>
+                        </button>
+                      </form>
+                    </>
+                  ) : (
+                    <div className="space-y-4 py-8">
+                      <div className="inline-flex items-center justify-center w-14 h-14 bg-[#C4FF26] text-[#0E0E0D]">
+                        <Check className="w-7 h-7 stroke-[2.5]" />
+                      </div>
+                      <h3 className="font-display font-bold text-2xl text-[#111110]">
+                        {lang === 'vi' ? 'Đã Gửi Thành Công!' : 'Dispatched Successfully!'}
+                      </h3>
+                      <p className="text-sm text-[#5F5F58] max-w-sm mx-auto">
+                        {lang === 'vi'
+                          ? 'Chúng tôi đã nhận được cấu hình của bạn và sẽ gửi báo giá PDF qua email sớm nhất!'
+                          : 'We have registered your project layout and will deliver a formalized PDF estimation shortly.'}
+                      </p>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
-          )}
-        </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

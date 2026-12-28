@@ -1,17 +1,15 @@
-﻿import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { MessageCircle, X, Send, Loader2 } from 'lucide-react';
+import { EDITORIAL_EASE } from './MotionPrimitives';
 
 type ChatItem = { role: 'user' | 'assistant'; text: string };
 type TooltipId = 'chat' | 'zalo' | 'facebook' | null;
 
-/* Shared button size */
-const SIZE = 'w-12 h-12';
-
 function TooltipLabel({ text }: { text: string }) {
   return (
-    <div className="absolute right-14 whitespace-nowrap bg-slate-800 text-white text-xs font-medium px-3 py-1.5 rounded-lg shadow-lg pointer-events-none select-none">
+    <div className="absolute right-14 whitespace-nowrap bg-[#0E0E0D] text-[#C4FF26] font-mono text-[10px] font-bold uppercase tracking-[0.14em] px-2.5 py-1.5 pointer-events-none select-none border border-[#232320]">
       {text}
-      <span className="absolute top-1/2 right-[-5px] -translate-y-1/2 border-4 border-transparent border-l-slate-800" />
     </div>
   );
 }
@@ -57,69 +55,74 @@ export default function QuoteChatWidget() {
   };
 
   return (
-    <div className="fixed bottom-6 right-5 z-[60] flex flex-col items-end gap-3">
-
-      {/* ── Chat panel ── */}
-      {chatOpen && (
-        <div className="w-[320px] max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden">
-          {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 bg-blue-700 text-white">
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-              <p className="text-sm font-semibold">Chat Báo Giá</p>
-            </div>
-            <button
-              onClick={() => setChatOpen(false)}
-              className="p-1 rounded-md hover:bg-blue-800 transition"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-
-          {/* Messages */}
-          <div className="h-64 overflow-y-auto p-3 space-y-2 bg-slate-50">
-            {messages.map((item, idx) => (
-              <div
-                key={idx}
-                className={`max-w-[85%] rounded-xl px-3 py-2 text-sm leading-relaxed ${
-                  item.role === 'user'
-                    ? 'ml-auto bg-blue-700 text-white'
-                    : 'bg-white text-slate-700 border border-slate-200 shadow-sm'
-                }`}
+    <div className="fixed bottom-5 right-5 z-[60] flex flex-col items-end gap-2">
+      <AnimatePresence>
+        {chatOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: 14, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.96 }}
+            transition={{ duration: 0.26, ease: EDITORIAL_EASE }}
+            className="w-[340px] max-w-[calc(100vw-2.5rem)] border border-[#111110] bg-[#F3F3EF] overflow-hidden shadow-2xl"
+          >
+            <div className="flex items-center justify-between px-4 py-3 bg-[#0E0E0D] text-[#F3F3EF]">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#C4FF26] animate-pulse" />
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em]">
+                  AI Quote Advisor
+                </p>
+              </div>
+              <button
+                onClick={() => setChatOpen(false)}
+                aria-label="Đóng chat"
+                className="p-1 text-[#A8A8A0] hover:text-[#C4FF26] transition-colors"
               >
-                {item.text}
-              </div>
-            ))}
-            {loading && (
-              <div className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm bg-white border border-slate-200 text-slate-500 shadow-sm">
-                <Loader2 className="w-4 h-4 animate-spin" />
-                <span>Đang phân tích...</span>
-              </div>
-            )}
-            <div ref={bottomRef} />
-          </div>
+                <X className="w-4 h-4" />
+              </button>
+            </div>
 
-          {/* Input */}
-          <div className="p-3 border-t border-slate-200 flex items-center gap-2 bg-white">
-            <input
-              value={input}
-              onChange={e => setInput(e.target.value)}
-              onKeyDown={e => { if (e.key === 'Enter') sendMessage(); }}
-              placeholder="Mô tả dự án của bạn..."
-              className="flex-1 px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-200 transition"
-            />
-            <button
-              onClick={sendMessage}
-              disabled={loading}
-              className="w-9 h-9 shrink-0 flex items-center justify-center rounded-lg bg-blue-700 text-white hover:bg-blue-800 disabled:opacity-50 transition"
-            >
-              <Send className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      )}
+            <div className="h-72 overflow-y-auto p-3.5 space-y-2.5 bg-[#FAFAF7]">
+              {messages.map((item, idx) => (
+                <div
+                  key={idx}
+                  className={`max-w-[85%] px-3.5 py-2.5 text-sm leading-relaxed ${
+                    item.role === 'user'
+                      ? 'ml-auto bg-[#0E0E0D] text-[#F3F3EF]'
+                      : 'bg-[#F3F3EF] text-[#111110] border border-[#D4D4CC]'
+                  }`}
+                >
+                  {item.text}
+                </div>
+              ))}
+              {loading && (
+                <div className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-mono bg-[#F3F3EF] border border-[#D4D4CC] text-[#5F5F58]">
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <span>ANALYZING...</span>
+                </div>
+              )}
+              <div ref={bottomRef} />
+            </div>
 
-      {/* ── 3 floating buttons ── */}
+            <div className="p-2.5 border-t border-[#D4D4CC] flex items-center gap-2 bg-[#F3F3EF]">
+              <input
+                value={input}
+                onChange={e => setInput(e.target.value)}
+                onKeyDown={e => { if (e.key === 'Enter') sendMessage(); }}
+                placeholder="Mô tả dự án của bạn..."
+                className="flex-1 px-3 py-2 bg-white border border-[#D4D4CC] text-sm text-[#111110] placeholder-[#8E8E86] focus:outline-none focus:border-[#111110]"
+              />
+              <button
+                onClick={sendMessage}
+                disabled={loading || !input.trim()}
+                aria-label="Gửi tin nhắn"
+                className="w-9 h-9 shrink-0 flex items-center justify-center bg-[#0E0E0D] text-[#C4FF26] hover:bg-[#C4FF26] hover:text-[#0E0E0D] disabled:opacity-40 transition-colors"
+              >
+                <Send className="w-4 h-4" />
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Facebook */}
       <div className="relative flex items-center">
@@ -131,9 +134,9 @@ export default function QuoteChatWidget() {
           aria-label="Facebook"
           onMouseEnter={() => setHovered('facebook')}
           onMouseLeave={() => setHovered(null)}
-          className={`${SIZE} flex items-center justify-center rounded-full bg-white border border-slate-200 shadow-md hover:shadow-xl hover:scale-110 transition-all duration-200`}
+          className="w-11 h-11 flex items-center justify-center bg-[#FAFAF7] border border-[#111110]/20 hover:border-[#111110] hover:bg-white transition-colors"
         >
-          <img src="/assets/images/logo/facebook.png" alt="Facebook" className="w-7 h-7 object-contain" />
+          <img src="/assets/images/logo/facebook.png" alt="Facebook" className="w-5 h-5 object-contain" />
         </a>
       </div>
 
@@ -147,13 +150,13 @@ export default function QuoteChatWidget() {
           aria-label="Zalo"
           onMouseEnter={() => setHovered('zalo')}
           onMouseLeave={() => setHovered(null)}
-          className={`${SIZE} flex items-center justify-center rounded-full bg-white border border-slate-200 shadow-md hover:shadow-xl hover:scale-110 transition-all duration-200`}
+          className="w-11 h-11 flex items-center justify-center bg-[#FAFAF7] border border-[#111110]/20 hover:border-[#111110] hover:bg-white transition-colors"
         >
-          <img src="/assets/images/logo/zalo.png" alt="Zalo" className="w-7 h-7 object-contain" />
+          <img src="/assets/images/logo/zalo.png" alt="Zalo" className="w-5 h-5 object-contain" />
         </a>
       </div>
 
-      {/* Chat bot */}
+      {/* Chat trigger */}
       <div className="relative flex items-center">
         {hovered === 'chat' && <TooltipLabel text="Chat báo giá" />}
         <button
@@ -161,12 +164,11 @@ export default function QuoteChatWidget() {
           aria-label="Chat báo giá"
           onMouseEnter={() => setHovered('chat')}
           onMouseLeave={() => setHovered(null)}
-          className={`${SIZE} flex items-center justify-center rounded-full bg-blue-700 border-2 border-blue-700 shadow-md shadow-blue-200 hover:shadow-xl hover:scale-110 hover:bg-blue-800 transition-all duration-200`}
+          className="w-11 h-11 flex items-center justify-center bg-[#0E0E0D] text-[#C4FF26] border border-[#0E0E0D] hover:bg-[#C4FF26] hover:text-[#0E0E0D] transition-colors"
         >
-          <MessageCircle className="w-6 h-6 text-white" />
+          {chatOpen ? <X className="w-5 h-5" /> : <MessageCircle className="w-5 h-5" />}
         </button>
       </div>
-
     </div>
   );
 }
