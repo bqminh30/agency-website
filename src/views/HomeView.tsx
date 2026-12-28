@@ -69,12 +69,12 @@ export default function HomeView({ lang, onNavigate, onOpenQuote }: HomeViewProp
                 <span>01 / {h.badge}</span>
               </div>
 
-              <h1 className="font-display font-bold tracking-[-0.025em] text-[#111110] leading-[1.15] text-4xl sm:text-5xl lg:text-[3.4rem]">
+              <h1 className="font-display font-bold tracking-[-0.025em] text-[#111110] leading-[1.2] text-4xl sm:text-5xl lg:text-[3.4rem]">
                 <MaskedReveal immediate delay={0.04}>
                   {h.title}
                 </MaskedReveal>
-                <MaskedReveal immediate delay={0.12}>
-                  <span className="inline-block bg-[#C4FF26] text-[#0E0E0D] px-2 -mx-1 mt-1">
+                <MaskedReveal immediate delay={0.12} className="mt-2">
+                  <span className="inline-block bg-[#C4FF26] text-[#0E0E0D] px-2.5 py-0.5 leading-[1.15]">
                     {h.titleAccent}
                   </span>
                 </MaskedReveal>

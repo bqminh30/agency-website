@@ -27,10 +27,10 @@ export default function ServicesView({ lang, onNavigate, onOpenQuote }: Services
                 <span className="w-1.5 h-1.5 rounded-full bg-[#C4FF26] ring-1 ring-[#111110]" />
                 <span>02 / {p.badge}</span>
               </div>
-              <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-[3.3rem] tracking-[-0.025em] leading-[1.15]">
+              <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-[3.3rem] tracking-[-0.025em] leading-[1.2]">
                 <MaskedReveal immediate>{p.title}</MaskedReveal>
-                <MaskedReveal immediate delay={0.1}>
-                  <span className="bg-[#C4FF26] text-[#0E0E0D] px-2 -mx-1">{p.titleAccent}</span>
+                <MaskedReveal immediate delay={0.1} className="mt-2">
+                  <span className="inline-block bg-[#C4FF26] text-[#0E0E0D] px-2.5 py-0.5 mr-2 leading-[1.15]">{p.titleAccent}</span>
                   {p.titleSuffix}
                 </MaskedReveal>
               </h1>

@@ -219,7 +219,7 @@ export function MaskedReveal({
   immediate?: boolean;
 }) {
   return (
-    <span className={`block overflow-hidden pb-[0.1em] -mb-[0.1em] ${className}`}>
+    <span className={`block overflow-hidden pb-[0.14em] pt-[0.04em] -mb-[0.04em] ${className}`}>
       {immediate ? (
         <motion.span
           className="block"

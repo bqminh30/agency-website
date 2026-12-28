@@ -45,10 +45,10 @@ export default function ContactView({ lang }: ContactViewProps) {
               <span className="w-1.5 h-1.5 rounded-full bg-[#C4FF26] ring-1 ring-[#111110]" />
               <span>04 / {lang === 'vi' ? 'Liên hệ' : 'Contact'} — SLA &lt; 24h</span>
             </div>
-            <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-[3.3rem] tracking-[-0.025em] leading-[1.15]">
+            <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-[3.3rem] tracking-[-0.025em] leading-[1.2]">
               <MaskedReveal immediate>{c.title}</MaskedReveal>
-              <MaskedReveal immediate delay={0.1}>
-                <span className="bg-[#C4FF26] text-[#0E0E0D] px-2 -mx-1">{c.titleSuffix}</span>
+              <MaskedReveal immediate delay={0.1} className="mt-2">
+                <span className="inline-block bg-[#C4FF26] text-[#0E0E0D] px-2.5 py-0.5 leading-[1.15]">{c.titleSuffix}</span>
               </MaskedReveal>
             </h1>
             <p className="text-[15px] sm:text-base text-[#454540] leading-[1.7]">

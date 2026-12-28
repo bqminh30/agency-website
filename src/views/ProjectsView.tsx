@@ -40,10 +40,10 @@ export default function ProjectsView({ lang, onOpenQuote }: ProjectsViewProps) {
             <span>03 / {p.badge} — {String(filteredProjects.length).padStart(2, '0')} dự án</span>
           </div>
 
-          <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-[3.4rem] tracking-[-0.025em] leading-[1.15] max-w-4xl">
+          <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-[3.4rem] tracking-[-0.025em] leading-[1.2] max-w-4xl">
             <MaskedReveal immediate>{p.title}</MaskedReveal>
-            <MaskedReveal immediate delay={0.1}>
-              <span className="bg-[#C4FF26] text-[#0E0E0D] px-2 -mx-1">{p.titleAccent}</span>
+            <MaskedReveal immediate delay={0.1} className="mt-2">
+              <span className="inline-block bg-[#C4FF26] text-[#0E0E0D] px-2.5 py-0.5 leading-[1.15]">{p.titleAccent}</span>
             </MaskedReveal>
           </h1>
           <p className="mt-5 text-[15px] sm:text-base text-[#454540] leading-[1.7] max-w-2xl">
